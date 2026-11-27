@@ -30,7 +30,7 @@ function getPages(current: number, total: number, siblings: number): (number | '
 }
 
 const pageBtn = (
-  'inline-flex items-center justify-center h-8 min-w-[32px] px-2 text-[13px] rounded border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1 select-none'
+  'inline-flex items-center justify-center h-9 min-w-[36px] sm:h-8 sm:min-w-[32px] px-2 text-[13px] rounded border transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1 select-none'
 )
 
 function Pagination({
@@ -48,7 +48,7 @@ function Pagination({
     <nav
       role="navigation"
       aria-label="Pagination"
-      className={cn('flex items-center gap-1 flex-wrap', className)}
+      className={cn('flex items-center gap-1.5 sm:gap-1 flex-wrap', className)}
     >
       {/* Prev */}
       <button
@@ -63,7 +63,7 @@ function Pagination({
 
       {pages.map((page, i) =>
         page === '...' ? (
-          <span key={`dots-${i}`} className="inline-flex items-center justify-center h-8 w-8 text-wp-muted">
+          <span key={`dots-${i}`} className="hidden sm:inline-flex items-center justify-center h-8 w-8 text-wp-muted">
             <MoreHorizontal size={14} />
           </span>
         ) : (
@@ -74,6 +74,7 @@ function Pagination({
             aria-current={page === currentPage ? 'page' : undefined}
             className={cn(
               pageBtn,
+              'hidden sm:inline-flex',
               page === currentPage
                 ? 'border-wp-primary bg-wp-primary text-white cursor-default'
                 : 'border-wp-border text-wp-text hover:bg-wp-bg hover:border-wp-primary hover:text-wp-primary'
@@ -83,6 +84,11 @@ function Pagination({
           </button>
         )
       )}
+
+      {/* Compact page indicator on mobile */}
+      <span className="px-2 text-[12px] text-wp-muted sm:ml-2 tabular-nums">
+        Page {currentPage} of {totalPages}
+      </span>
 
       {/* Next */}
       <button
@@ -94,11 +100,6 @@ function Pagination({
       >
         <ChevronRight size={14} />
       </button>
-
-      {/* Page info */}
-      <span className="ml-2 text-[12px] text-wp-muted">
-        Page {currentPage} of {totalPages}
-      </span>
     </nav>
   )
 }

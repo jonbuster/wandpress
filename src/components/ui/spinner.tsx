@@ -27,7 +27,7 @@ function Spinner({ size = 'default', color = 'primary', className, ...props }: S
       role="status"
       aria-label="Loading"
       className={cn(
-        'inline-block rounded-full animate-spin',
+        'inline-block rounded-full animate-spin shrink-0',
         sizeMap[size],
         colorMap[color],
         className
@@ -42,14 +42,14 @@ interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
   variant?: 'text' | 'circle' | 'rect'
   width?: string
   height?: string
-  lines?: number  // for text variant: number of lines
+  lines?: number
 }
 
 function SkeletonLine({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <div
       className={cn(
-        'bg-gradient-to-r from-wp-border-light via-wp-bg to-wp-border-light bg-[length:400%_100%]',
+        'wp-shimmer bg-gradient-to-r from-wp-border-light via-wp-bg to-wp-border-light bg-[length:400%_100%]',
         'animate-[shimmer_1.5s_ease-in-out_infinite] rounded',
         className
       )}
@@ -81,7 +81,6 @@ function Skeleton({ variant = 'text', width, height, lines = 3, className, style
       />
     )
   }
-  // text: multiple lines
   return (
     <div className={cn('space-y-2', className)} style={style} {...props}>
       {Array.from({ length: lines }).map((_, i) => (

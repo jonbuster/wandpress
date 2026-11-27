@@ -3,6 +3,7 @@ import * as ToastPrimitive from '@radix-ui/react-toast'
 import { X, CheckCircle2, AlertTriangle, XCircle, Info } from 'lucide-react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils'
+import { ToastContext, type ToastData, type ToastVariant } from './toast-context'
 
 const ToastProvider = ToastPrimitive.Provider
 
@@ -13,7 +14,7 @@ const ToastViewport = React.forwardRef<
   <ToastPrimitive.Viewport
     ref={ref}
     className={cn(
-      'fixed bottom-4 right-4 z-[100] flex max-h-screen w-full max-w-sm flex-col gap-2 p-0',
+      'fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-4 sm:right-4 z-[100] flex max-h-screen sm:w-full sm:max-w-sm flex-col gap-2 p-0',
       className
     )}
     {...props}
@@ -34,7 +35,7 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: 'border-wp-border bg-white text-wp-text',
+        default: 'border-wp-border bg-wp-surface text-wp-text',
         success: 'border-wp-success bg-wp-success-bg text-wp-text',
         warning: 'border-wp-warning bg-wp-warning-bg text-wp-text',
         error:   'border-wp-danger  bg-wp-danger-bg  text-wp-text',
@@ -45,15 +46,13 @@ const toastVariants = cva(
   }
 )
 
-const variantIcons = {
+const variantIcons: Record<ToastVariant, React.ReactNode> = {
   default: null,
-  success: <CheckCircle2 size={16} className="text-wp-success mt-0.5 flex-shrink-0" />,
-  warning: <AlertTriangle size={16} className="text-wp-warning mt-0.5 flex-shrink-0" />,
-  error:   <XCircle      size={16} className="text-wp-danger  mt-0.5 flex-shrink-0" />,
-  info:    <Info         size={16} className="text-wp-info    mt-0.5 flex-shrink-0" />,
-} as const
-
-type ToastVariant = keyof typeof variantIcons
+  success: <CheckCircle2 size={16} className="text-wp-success-text mt-0.5 flex-shrink-0" />,
+  warning: <AlertTriangle size={16} className="text-wp-warning-text mt-0.5 flex-shrink-0" />,
+  error:   <XCircle      size={16} className="text-wp-danger-text  mt-0.5 flex-shrink-0" />,
+  info:    <Info         size={16} className="text-wp-info-text    mt-0.5 flex-shrink-0" />,
+}
 
 const Toast = React.forwardRef<
   React.ElementRef<typeof ToastPrimitive.Root>,
@@ -74,9 +73,9 @@ const ToastAction = React.forwardRef<
   <ToastPrimitive.Action
     ref={ref}
     className={cn(
-      'inline-flex shrink-0 items-center justify-center rounded border border-wp-border bg-transparent px-2 py-1',
+      'inline-flex shrink-0 items-center justify-center rounded border border-wp-border bg-transparent px-2.5 py-1',
       'text-[12px] font-medium text-wp-text transition-colors hover:bg-wp-bg',
-      'focus:outline-none focus:ring-2 focus:ring-wp-primary focus:ring-offset-1',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1',
       className
     )}
     {...props}
@@ -90,9 +89,10 @@ const ToastClose = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <ToastPrimitive.Close
     ref={ref}
+    aria-label="Close notification"
     className={cn(
-      'ml-auto flex-shrink-0 rounded p-0.5 text-wp-muted opacity-70 transition-opacity hover:opacity-100',
-      'focus:outline-none focus:ring-2 focus:ring-wp-primary',
+      'ml-auto flex-shrink-0 rounded p-1.5 -m-1 text-wp-muted opacity-80 transition-opacity hover:opacity-100 hover:text-wp-text',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary',
       className
     )}
     toast-close=""
@@ -127,16 +127,6 @@ const ToastDescription = React.forwardRef<
 ))
 ToastDescription.displayName = ToastPrimitive.Description.displayName
 
-// ---- useToast hook ----
-type ToastData = {
-  id: string
-  title?: string
-  description?: string
-  variant?: ToastVariant
-  action?: { label: string; onClick: () => void }
-  duration?: number
-}
-
 type ToastState = { toasts: ToastData[] }
 type ToastAction2 = { type: 'ADD'; toast: ToastData } | { type: 'REMOVE'; id: string }
 
@@ -146,10 +136,6 @@ function toastReducer(state: ToastState, action: ToastAction2): ToastState {
     case 'REMOVE': return { toasts: state.toasts.filter(t => t.id !== action.id) }
   }
 }
-
-const ToastContext = React.createContext<{
-  toast: (data: Omit<ToastData, 'id'>) => void
-} | null>(null)
 
 function ToastContextProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = React.useReducer(toastReducer, { toasts: [] })
@@ -189,12 +175,6 @@ function ToastContextProvider({ children }: { children: React.ReactNode }) {
   )
 }
 
-function useToast() {
-  const ctx = React.useContext(ToastContext)
-  if (!ctx) throw new Error('useToast must be used within ToastContextProvider')
-  return ctx
-}
-
 export {
   Toast,
   ToastAction,
@@ -204,5 +184,4 @@ export {
   ToastProvider,
   ToastViewport,
   ToastContextProvider,
-  useToast,
 }

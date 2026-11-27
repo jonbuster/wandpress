@@ -9,13 +9,17 @@ const SelectValue = SelectPrimitive.Value
 
 const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
+  React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger> & { error?: boolean }
+>(({ className, children, error = false, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
+    aria-invalid={error || props['aria-invalid'] || undefined}
     className={cn(
-      'flex h-8 w-full items-center justify-between rounded border border-wp-border bg-white px-2.5 py-1 text-[13px] text-wp-text',
-      'placeholder:text-wp-muted focus:outline-none focus:border-wp-primary focus:ring-1 focus:ring-wp-primary disabled:cursor-not-allowed disabled:bg-wp-surface-alt disabled:text-wp-muted',
+      'flex h-9 sm:h-8 w-full items-center justify-between rounded border bg-wp-surface px-2.5 py-1 text-[14px] sm:text-[13px] text-wp-text',
+      'placeholder:text-wp-muted focus:outline-none disabled:cursor-not-allowed disabled:bg-wp-surface-alt disabled:text-wp-muted',
+      error
+        ? 'border-wp-danger focus:border-wp-danger focus:ring-1 focus:ring-wp-danger'
+        : 'border-wp-border focus:border-wp-primary focus:ring-1 focus:ring-wp-primary',
       '[&>span]:line-clamp-1',
       className
     )}
@@ -65,7 +69,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        'relative z-50 max-h-96 min-w-[8rem] overflow-hidden rounded border border-wp-border bg-white text-wp-text shadow-md',
+        'relative z-50 max-h-96 min-w-[8rem] max-w-[calc(100vw-1.5rem)] overflow-hidden rounded border border-wp-border bg-wp-surface text-wp-text shadow-md',
         'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
         position === 'popper' &&
           'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
@@ -109,7 +113,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      'relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-7 pr-2 text-[13px] outline-none',
+      'relative flex w-full cursor-default select-none items-center rounded-sm py-2 sm:py-1.5 pl-7 pr-2 text-[13px] outline-none',
       'focus:bg-wp-primary-light focus:text-wp-primary data-[disabled]:pointer-events-none data-[disabled]:opacity-50 transition-colors',
       className
     )}

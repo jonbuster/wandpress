@@ -25,8 +25,9 @@ const AccordionTrigger = React.forwardRef<
     <AccordionPrimitive.Trigger
       ref={ref}
       className={cn(
-        'flex flex-1 items-center justify-between py-3 text-[13px] font-semibold text-wp-text transition-all',
+        'flex flex-1 items-center justify-between gap-3 py-3 text-left text-[13px] font-semibold text-wp-text transition-colors rounded-sm',
         'hover:text-wp-primary [&[data-state=open]>svg]:rotate-180',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1',
         className
       )}
       {...props}

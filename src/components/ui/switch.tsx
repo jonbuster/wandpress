@@ -27,7 +27,6 @@ const Switch = React.forwardRef<
 ))
 Switch.displayName = SwitchPrimitive.Root.displayName
 
-// Labelled switch wrapper
 interface SwitchFieldProps {
   id: string
   label: string
@@ -36,20 +35,43 @@ interface SwitchFieldProps {
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void
   disabled?: boolean
+  className?: string
 }
 
-function SwitchField({ id, label, description, checked, defaultChecked, onCheckedChange, disabled }: SwitchFieldProps) {
+function SwitchField({
+  id,
+  label,
+  description,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  disabled,
+  className,
+}: SwitchFieldProps) {
   return (
-    <div className="flex items-start justify-between gap-4">
+    <div className={cn('flex items-start justify-between gap-4', className)}>
       <div className="flex-1 min-w-0">
-        <label htmlFor={id} className="text-[13px] font-medium text-wp-text cursor-pointer">
+        <label
+          htmlFor={id}
+          className={cn(
+            'text-[13px] font-medium text-wp-text cursor-pointer',
+            disabled && 'cursor-not-allowed text-wp-muted'
+          )}
+        >
           {label}
         </label>
         {description && (
-          <p className="text-[12px] text-wp-muted mt-0.5">{description}</p>
+          <p className="text-[12px] text-wp-muted mt-0.5 leading-normal">{description}</p>
         )}
       </div>
-      <Switch id={id} checked={checked} defaultChecked={defaultChecked} onCheckedChange={onCheckedChange} disabled={disabled} />
+      <Switch
+        id={id}
+        checked={checked}
+        defaultChecked={defaultChecked}
+        onCheckedChange={onCheckedChange}
+        disabled={disabled}
+        className="mt-0.5"
+      />
     </div>
   )
 }

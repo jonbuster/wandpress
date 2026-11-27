@@ -10,8 +10,8 @@ const Checkbox = React.forwardRef<
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
-      'peer h-4 w-4 shrink-0 rounded-[2px] border border-wp-border bg-white transition-colors',
-      'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-wp-primary',
+      'peer h-4 w-4 shrink-0 rounded-[2px] border border-wp-border bg-wp-surface transition-colors',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1',
       'disabled:cursor-not-allowed disabled:bg-wp-surface-alt disabled:opacity-50',
       'data-[state=checked]:bg-wp-primary data-[state=checked]:border-wp-primary data-[state=checked]:text-white',
       className

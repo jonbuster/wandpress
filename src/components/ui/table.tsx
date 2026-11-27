@@ -10,7 +10,7 @@ TableWrapper.displayName = 'TableWrapper'
 
 const Table = React.forwardRef<HTMLTableElement, React.TableHTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <table ref={ref} className={cn('w-full border-collapse text-[13px] text-wp-text', className)} {...props} />
+    <table ref={ref} className={cn('w-full border-collapse text-[13px] text-wp-text tabular-nums', className)} {...props} />
   )
 )
 Table.displayName = 'Table'
@@ -45,7 +45,7 @@ TableHead.displayName = 'TableHead'
 
 const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLTableCellElement>>(
   ({ className, ...props }, ref) => (
-    <td ref={ref} className={cn('px-3 py-2 align-top text-[13px]', className)} {...props} />
+    <td ref={ref} className={cn('px-3 py-2.5 sm:py-2 align-top text-[13px]', className)} {...props} />
   )
 )
 TableCell.displayName = 'TableCell'

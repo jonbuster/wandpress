@@ -31,25 +31,25 @@ import 'wandpress/wandpress.css'
 
 ---
 
-## Design System Tokens & Color Palette
+## Design System Tokens & Runtime Theming
 
-WandPress faithfully mirrors the WordPress administration color palette:
+WandPress uses RGB-channel CSS custom properties in `wandpress/wandpress.css` so themes can be customized at runtime without Tailwind, and includes 6 built-in WordPress Admin Color Schemes via `data-wp-theme` (`"default" | "modern" | "light" | "midnight" | "coffee" | "ocean"`):
 
-- `wp-bg`: `#f0f0f1` — Page background
-- `wp-surface`: `#ffffff` — Card / container surface
-- `wp-surface-alt`: `#f6f7f7` — Table headers, panel footers, alternating rows
-- `wp-border`: `#c3c4c7` — Standard borders
-- `wp-border-light`: `#dcdcde` — Sub-dividers, table row separators
-- `wp-text`: `#1d2327` — Primary body text
-- `wp-muted`: `#646970` — Subtitles, hints, timestamps
-- `wp-primary`: `#2271b1` — Core WordPress Blue
-- `wp-primary-hover`: `#135e96` — Hover state for primary buttons and active links
-- `wp-primary-light`: `#d0dff4` — Selected rows, secondary button hover
-- `wp-success`: `#00a32a` (background: `#edfaef`)
-- `wp-warning`: `#dba617` (background: `#fcf9e8`)
-- `wp-danger`: `#d63638` (background: `#fde8e8`)
-- `wp-info`: `#72aee6` (background: `#e5f0fb`)
-- `wp-dark`: `#1d2327` — Hero banner, topbar, and sidebar background
+- `wp-bg` (`--wp-bg`): `#f0f0f1` — Page background
+- `wp-surface` (`--wp-surface`): `#ffffff` — Card / container surface
+- `wp-surface-alt` (`--wp-surface-alt`): `#f6f7f7` — Table headers, panel footers, alternating rows
+- `wp-border` (`--wp-border`): `#c3c4c7` — Standard borders
+- `wp-border-light` (`--wp-border-light`): `#dcdcde` — Sub-dividers, table row separators
+- `wp-text` (`--wp-text`): `#1d2327` — Primary body text
+- `wp-muted` (`--wp-muted`): `#646970` — Subtitles, hints, timestamps
+- `wp-primary` (`--wp-primary`): `#2271b1` — Core WordPress Blue
+- `wp-primary-hover` (`--wp-primary-hover`): `#135e96` — Hover state for primary buttons and active links
+- `wp-primary-light` (`--wp-primary-light`): `#d0dff4` — Selected rows, secondary button hover
+- `wp-success` / `wp-success-bg` / `wp-success-text`: `#00a32a` / `#edfaef` / `#007017`
+- `wp-warning` / `wp-warning-bg` / `wp-warning-text`: `#dba617` / `#fcf9e8` / `#946300`
+- `wp-danger` / `wp-danger-bg` / `wp-danger-text`: `#d63638` / `#fde8e8` / `#b32d2e`
+- `wp-info` / `wp-info-bg` / `wp-info-text`: `#72aee6` / `#e5f0fb` / `#135e96`
+- `wp-dark` (`--wp-dark`): `#1d2327` — Hero banner, topbar, and sidebar background
 
 Typography: System UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif`), base font size `13px`.
 
@@ -60,37 +60,26 @@ Typography: System UI stack (`-apple-system, BlinkMacSystemFont, "Segoe UI", Rob
 All components are imported directly from `'wandpress'`:
 
 ### 1. Button
-Variants match official WP button styles. Supports Radix `asChild` to wrap `<a>` links.
+Variants match official WP button styles. Supports Radix `asChild` and a built-in `loading` prop.
 ```tsx
 import { Button } from 'wandpress'
 
-// Primary (WordPress Blue)
 <Button variant="primary" size="default" onClick={handleClick}>
   Save Changes
 </Button>
-
-// Secondary (White with WP blue border)
-<Button variant="secondary" size="sm">
-  Cancel
-</Button>
-
-// Danger (Red action)
-<Button variant="danger">
-  Move to Trash
-</Button>
-
-// Ghost / Link
+<Button variant="primary" loading>Saving…</Button>
+<Button variant="secondary" size="sm">Cancel</Button>
+<Button variant="danger">Move to Trash</Button>
 <Button variant="ghost">Draft</Button>
 <Button variant="link">Documentation →</Button>
 
-// As link
 <Button asChild variant="primary">
   <a href="/posts/new">Add New Post</a>
 </Button>
 ```
 
 ### 2. Badge
-Status badges with rounded pill styling.
+Status badges with rounded pill styling and WCAG AA text contrast.
 ```tsx
 import { Badge } from 'wandpress'
 
@@ -108,7 +97,7 @@ Standard left-bordered WordPress administration notice.
 import { Alert } from 'wandpress'
 
 <Alert variant="success" title="Post Published" dismissible onDismiss={() => {}}>
-  Your post has been published. <a href="#">View post</a>
+  Your post has been published. <a href="/posts/1">View post</a>
 </Alert>
 
 // Variants: 'default' | 'success' | 'warning' | 'error' | 'info'
@@ -119,34 +108,36 @@ Panel cards and collapsible WordPress dashboard widgets.
 ```tsx
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardAccordion } from 'wandpress'
 
-// Standard Card
 <Card>
   <CardHeader>
     <CardTitle>Site Overview</CardTitle>
   </CardHeader>
   <CardContent>
-    <p>Everything is running smoothly on version 6.4.</p>
+    <p>Everything is running smoothly on version 7.1.</p>
   </CardContent>
   <CardFooter>
     <span>Updated 5 minutes ago</span>
   </CardFooter>
 </Card>
 
-// Collapsible WordPress Widget
 <CardAccordion title="At a Glance" defaultOpen>
-  <p>12 Posts, 4 Pages, 1 Comment</p>
+  <CardContent>
+    <p>12 Posts, 4 Pages, 1 Comment</p>
+  </CardContent>
 </CardAccordion>
 ```
 
 ### 5. Dialog (Modal)
-Accessible modal dialog built on Radix UI.
+Accessible modal dialog built on Radix UI with mobile viewport insets.
 ```tsx
 import {
   Dialog,
   DialogTrigger,
+  DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
+  DialogDescription,
   DialogBody,
   DialogFooter,
   Button
@@ -161,10 +152,14 @@ import {
       <DialogTitle>Confirm Action</DialogTitle>
     </DialogHeader>
     <DialogBody>
-      <p>Are you sure you want to permanently delete this item?</p>
+      <DialogDescription>
+        Are you sure you want to permanently delete this item?
+      </DialogDescription>
     </DialogBody>
     <DialogFooter>
-      <Button variant="ghost">Cancel</Button>
+      <DialogClose asChild>
+        <Button variant="ghost">Cancel</Button>
+      </DialogClose>
       <Button variant="danger">Delete</Button>
     </DialogFooter>
   </DialogContent>
@@ -172,11 +167,12 @@ import {
 ```
 
 ### 6. Sheet / Drawer
-Slide-in drawer panel with smooth entrance and exit animations.
+Slide-in drawer panel with mobile scroll and safe-area support.
 ```tsx
 import {
   Sheet,
   SheetTrigger,
+  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -194,27 +190,30 @@ import {
       <SheetTitle>Quick Edit Post</SheetTitle>
       <SheetDescription>Modify post metadata directly.</SheetDescription>
     </SheetHeader>
-    <div className="p-4 space-y-3">
+    <div className="space-y-3">
       {/* Form fields */}
     </div>
     <SheetFooter>
+      <SheetClose asChild>
+        <Button variant="ghost">Cancel</Button>
+      </SheetClose>
       <Button variant="primary">Update</Button>
     </SheetFooter>
   </SheetContent>
 </Sheet>
 ```
 
-### 7. Form Controls
+### 7. Form Controls & MediaUploader
 ```tsx
-import { Input, Textarea, Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SwitchField, Checkbox, RadioGroup, RadioGroupItem } from 'wandpress'
+import {
+  Input, Textarea, Select, SelectTrigger, SelectValue, SelectContent, SelectItem,
+  SwitchField, Checkbox, RadioGroup, RadioField, MediaUploader
+} from 'wandpress'
 
-// Text Input
 <Input placeholder="Enter title..." inputSize="default" /> {/* 'sm' | 'default' | 'lg' */}
-
-// Textarea
+<Input error defaultValue="Invalid value" />
 <Textarea placeholder="Post excerpt..." rows={4} />
 
-// Select
 <Select defaultValue="publish">
   <SelectTrigger className="w-[180px]">
     <SelectValue placeholder="Status" />
@@ -226,32 +225,31 @@ import { Input, Textarea, Select, SelectTrigger, SelectValue, SelectContent, Sel
   </SelectContent>
 </Select>
 
-// Toggle Switch
 <SwitchField
+  id="maintenance-mode"
   label="Maintenance Mode"
   description="Display a splash screen to all visitors."
   checked={maintenance}
   onCheckedChange={setMaintenance}
 />
 
-// Checkbox
 <div className="flex items-center gap-2">
   <Checkbox id="sticky" checked={isSticky} onCheckedChange={setIsSticky} />
   <label htmlFor="sticky" className="text-[13px] text-wp-text">Stick this post to the front page</label>
 </div>
+
+<MediaUploader
+  maxSizeMB={64}
+  initialFiles={[]}
+  onFilesSelected={(files) => console.log(files)}
+/>
 ```
 
 ### 8. Data Tables
 WordPress admin list table with row hovering and alignment.
 ```tsx
 import {
-  Table,
-  TableWrapper,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell
+  Table, TableWrapper, TableHeader, TableBody, TableRow, TableHead, TableCell
 } from 'wandpress'
 
 <TableWrapper>
@@ -276,34 +274,60 @@ import {
 </TableWrapper>
 ```
 
-### 9. Navigation (Tabs, Topbar, Sidebar, Breadcrumb, Pagination)
+### 9. Responsive Shell & Navigation (Topbar, Sidebar, Tabs, Pagination)
 ```tsx
-import { Tabs, TabsList, TabsTrigger, TabsContent, Pagination } from 'wandpress'
+import { useState } from 'react'
+import {
+  Topbar, TopbarMenuButton, TopbarBrand, TopbarNav, TopbarLink,
+  Sidebar, SidebarSection, NavItem, NavLink, NavBadge,
+  Tabs, TabsList, TabsTrigger, TabsContent, Pagination
+} from 'wandpress'
 
-// Tabs
+function AdminLayout({ children }: { children: React.ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  return (
+    <div className="min-h-screen bg-wp-bg">
+      <Topbar>
+        <TopbarMenuButton open={menuOpen} onClick={() => setMenuOpen((o) => !o)} />
+        <TopbarBrand href="/">MySite</TopbarBrand>
+        <TopbarNav>
+          <TopbarLink href="/dashboard" active>Dashboard</TopbarLink>
+        </TopbarNav>
+      </Topbar>
+      <Sidebar open={menuOpen} onOpenChange={setMenuOpen}>
+        <SidebarSection>
+          <NavItem>
+            <NavLink href="/posts" active onClick={() => setMenuOpen(false)}>
+              Posts <NavBadge>3</NavBadge>
+            </NavLink>
+          </NavItem>
+        </SidebarSection>
+      </Sidebar>
+      <main className="pt-11 md:pt-8 lg:pl-44">{children}</main>
+    </div>
+  )
+}
+
 <Tabs defaultValue="general">
   <TabsList>
     <TabsTrigger value="general">General</TabsTrigger>
     <TabsTrigger value="writing">Writing</TabsTrigger>
-    <TabsTrigger value="reading">Reading</TabsTrigger>
   </TabsList>
   <TabsContent value="general">General settings content</TabsContent>
-  <TabsContent value="writing">Writing settings content</TabsContent>
 </Tabs>
 
-// Pagination
 <Pagination
   currentPage={currentPage}
   totalPages={totalPages}
-  totalItems={48}
-  itemsPerPage={10}
+  siblingCount={1}
   onPageChange={(page) => setCurrentPage(page)}
 />
 ```
 
 ### 10. Toasts
+Wrap your root app in `ToastContextProvider`, then call `useToast()`.
 ```tsx
-import { useToast } from 'wandpress'
+import { useToast, Button } from 'wandpress'
 
 function MyComponent() {
   const { toast } = useToast()
@@ -312,7 +336,7 @@ function MyComponent() {
     toast({
       title: 'Settings Saved',
       description: 'Your changes have been saved to the database.',
-      variant: 'success', // 'default' | 'success' | 'danger' | 'warning' | 'info'
+      variant: 'success', // 'default' | 'success' | 'error' | 'warning' | 'info'
     })
   }
 
@@ -325,7 +349,7 @@ Pre-built, production-ready full administration screens ready to drop into your 
 ```tsx
 import { PostsTableTemplate, SettingsScreenTemplate } from 'wandpress'
 
-// Interactive Posts management view with filters, search, bulk actions, and quick edit
+// Interactive Posts management view with filters, search, bulk actions, quick edit, and mobile disclosure
 <PostsTableTemplate />
 
 // Complete tabbed Settings view with toggles, form fields, and feedback toasts
@@ -337,17 +361,10 @@ import { PostsTableTemplate, SettingsScreenTemplate } from 'wandpress'
 ## Best Practices for LLMs Generating WandPress Code
 
 1. Always import styles: Ensure `import 'wandpress/wandpress.css'` is present in your app layout or entry point.
-2. Consistent Spacing: WordPress admin interfaces favor dense, functional layouts:
-   - Use `bg-wp-bg` (`#f0f0f1`) as outer page canvas.
-   - Use `bg-white border border-wp-border rounded shadow-sm` for cards/panels.
-   - Text size defaults to `text-[13px]`, headings `text-[20px] font-bold text-wp-text`.
-3. Button Hierarchy:
-   - Use `<Button variant="primary">` for primary form submission / creation actions.
-   - Use `<Button variant="secondary">` for secondary actions, filters, and standard operations.
-   - Use `<Button variant="danger">` for destructive actions (Delete, Trash).
-4. Links in Buttons: When rendering an `<a>` inside a `<Button>`, always pass `asChild`:
-   ```tsx
-   <Button asChild variant="primary">
-     <a href="/target">Navigate</a>
-   </Button>
-   ```
+2. Wrap your app in `<ToastContextProvider>` and `<TooltipProvider>` when using `useToast()` or `Tooltip`.
+3. Responsive Admin Shell: Use `TopbarMenuButton` + `Sidebar open={menuOpen} onOpenChange={setMenuOpen}` with `<main className="pt-11 md:pt-8 lg:pl-44">`.
+4. Button Hierarchy:
+   - `<Button variant="primary">` for primary form submission / creation actions.
+   - `<Button variant="secondary">` for secondary actions, filters, and standard operations.
+   - `<Button variant="danger">` for destructive actions (Delete, Trash).
+5. Links in Buttons: Always pass `asChild` when rendering an `<a>` inside `<Button>`.

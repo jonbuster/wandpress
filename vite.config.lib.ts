@@ -13,7 +13,7 @@ export default defineConfig({
       tsconfigPath: './tsconfig.app.json',
       insertTypesEntry: true,
       include: ['src'],
-      exclude: ['src/App.tsx', 'src/main.tsx'],
+      exclude: ['src/App.tsx', 'src/main.tsx', 'src/llm-txt.ts', 'src/docs/**'],
       rollupTypes: false,
     }),
   ],

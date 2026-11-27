@@ -47,8 +47,8 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         'fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2',
-        'w-full bg-white border border-wp-border rounded-md shadow-lg',
-        'flex flex-col max-h-[90vh]',
+        'w-[calc(100%-2rem)] bg-wp-surface border border-wp-border rounded-md shadow-lg',
+        'flex flex-col max-h-[85dvh]',
         'data-[state=open]:animate-in data-[state=closed]:animate-out',
         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
         'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -60,7 +60,7 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-3 top-3 rounded p-1 text-wp-muted hover:text-wp-text hover:bg-wp-bg transition-colors focus:outline-none focus:ring-2 focus:ring-wp-primary">
+      <DialogPrimitive.Close className="absolute right-2 top-2 inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded text-wp-muted hover:text-wp-text hover:bg-wp-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary">
         <X size={16} />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -72,7 +72,7 @@ DialogContent.displayName = DialogPrimitive.Content.displayName
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex items-center justify-between px-4 py-3 border-b border-wp-border-light flex-shrink-0',
+      'flex items-center justify-between px-4 py-3 pr-11 border-b border-wp-border-light flex-shrink-0',
       className
     )}
     {...props}
@@ -83,7 +83,7 @@ DialogHeader.displayName = 'DialogHeader'
 const DialogFooter = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex items-center justify-end gap-2 px-4 py-3 border-t border-wp-border-light bg-wp-surface-alt flex-shrink-0 rounded-b-md',
+      'flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 px-4 py-3 border-t border-wp-border-light bg-wp-surface-alt flex-shrink-0 rounded-b-md',
       className
     )}
     {...props}
@@ -108,6 +108,18 @@ const DialogTitle = React.forwardRef<
 ))
 DialogTitle.displayName = DialogPrimitive.Title.displayName
 
+const DialogDescription = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description
+    ref={ref}
+    className={cn('text-[13px] text-wp-muted leading-normal', className)}
+    {...props}
+  />
+))
+DialogDescription.displayName = DialogPrimitive.Description.displayName
+
 export {
   Dialog,
   DialogTrigger,
@@ -117,4 +129,5 @@ export {
   DialogBody,
   DialogFooter,
   DialogTitle,
+  DialogDescription,
 }

@@ -11,7 +11,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      'flex items-end border-b border-wp-border-light gap-0',
+      'flex items-end border-b border-wp-border-light gap-0 overflow-x-auto overflow-y-hidden wp-no-scrollbar max-w-full',
       className
     )}
     {...props}
@@ -26,14 +26,14 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'relative px-4 py-2 text-[13px] font-medium text-wp-muted',
+      'relative shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-2.5 sm:py-2 text-[13px] font-medium text-wp-muted',
       'border border-transparent border-b-0 rounded-t',
-      'hover:text-wp-text transition-colors',
-      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary focus-visible:ring-offset-1',
+      'hover:text-wp-text transition-colors cursor-pointer',
+      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wp-primary',
       'data-[state=active]:text-wp-text',
-      'data-[state=active]:bg-white',
+      'data-[state=active]:bg-wp-surface',
       'data-[state=active]:border-wp-border-light',
-      'data-[state=active]:border-b-white',
+      'data-[state=active]:border-b-wp-surface',
       'data-[state=active]:mb-[-1px]',
       'data-[state=active]:z-10',
       className
@@ -50,7 +50,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      'bg-white p-4 focus-visible:outline-none',
+      'bg-wp-surface p-4 focus-visible:outline-none',
       'data-[state=inactive]:hidden',
       className
     )}

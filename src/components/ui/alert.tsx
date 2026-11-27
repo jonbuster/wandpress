@@ -4,15 +4,15 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '../../lib/utils'
 
 const alertVariants = cva(
-  'flex items-start gap-3 px-4 py-3 border-l-4 rounded-r shadow-sm mb-4 transition-all',
+  'flex items-start gap-3 px-4 py-3 border border-wp-border-light border-l-4 rounded-r shadow-sm mb-4 transition-all',
   {
     variants: {
       variant: {
-        default: 'border-wp-border bg-white',
-        success: 'border-wp-success bg-wp-success-bg',
-        warning: 'border-wp-warning bg-wp-warning-bg',
-        error:   'border-wp-danger  bg-wp-danger-bg',
-        info:    'border-wp-info    bg-wp-info-bg',
+        default: 'border-l-wp-border bg-wp-surface',
+        success: 'border-l-wp-success bg-wp-success-bg',
+        warning: 'border-l-wp-warning bg-wp-warning-bg',
+        error:   'border-l-wp-danger  bg-wp-danger-bg',
+        info:    'border-l-wp-info    bg-wp-info-bg',
       },
     },
     defaultVariants: { variant: 'default' },
@@ -51,13 +51,13 @@ function Alert({
         {title && (
           <p className="font-semibold text-[13px] text-wp-text mb-0.5">{title}</p>
         )}
-        <div className="text-[13px] text-wp-text">{children}</div>
+        <div className="text-[13px] text-wp-text [&_a]:text-wp-link-hover [&_a]:underline">{children}</div>
       </div>
       {dismissible && (
         <button
           type="button"
           onClick={handleDismiss}
-          className="flex-shrink-0 text-wp-muted hover:text-wp-text transition-colors p-0 bg-transparent border-none cursor-pointer leading-none mt-0.5"
+          className="flex-shrink-0 text-wp-muted hover:text-wp-text transition-colors p-1 -m-1 rounded bg-transparent border-none cursor-pointer leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary"
           aria-label="Dismiss"
         >
           <X size={16} />

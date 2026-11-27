@@ -1,4 +1,5 @@
 import * as React from 'react'
+import { Slot } from '@radix-ui/react-slot'
 import { ChevronRight, MoreHorizontal } from 'lucide-react'
 import { cn } from '../../lib/utils'
 
@@ -42,12 +43,13 @@ const BreadcrumbLink = React.forwardRef<
   React.ComponentPropsWithoutRef<'a'> & {
     asChild?: boolean
   }
->(({ className, ...props }, ref) => {
+>(({ className, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot : 'a'
   return (
-    <a
+    <Comp
       ref={ref}
       className={cn(
-        'transition-colors text-wp-link hover:text-wp-link-hover hover:underline',
+        'transition-colors text-wp-link hover:text-wp-link-hover hover:underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary',
         className
       )}
       {...props}
@@ -62,10 +64,8 @@ const BreadcrumbPage = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <span
     ref={ref}
-    role="link"
-    aria-disabled="true"
     aria-current="page"
-    className={cn('font-normal text-wp-text', className)}
+    className={cn('font-medium text-wp-text', className)}
     {...props}
   />
 ))
@@ -79,7 +79,7 @@ const BreadcrumbSeparator = ({
   <li
     role="presentation"
     aria-hidden="true"
-    className={cn('[&>svg]:size-3.5 text-wp-muted/60', className)}
+    className={cn('[&>svg]:size-3.5 text-wp-muted/70', className)}
     {...props}
   >
     {children ?? <ChevronRight size={14} />}
@@ -101,7 +101,7 @@ const BreadcrumbEllipsis = ({
     <span className="sr-only">More</span>
   </span>
 )
-BreadcrumbEllipsis.displayName = 'BreadcrumbElipssis'
+BreadcrumbEllipsis.displayName = 'BreadcrumbEllipsis'
 
 export {
   Breadcrumb,

@@ -28,14 +28,14 @@ const SheetOverlay = React.forwardRef<
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
-  'fixed z-50 gap-4 bg-white p-6 shadow-2xl transition ease-in-out duration-300 text-wp-text border-wp-border data-[state=open]:animate-in data-[state=closed]:animate-out',
+  'fixed z-50 flex flex-col gap-4 bg-wp-surface p-5 sm:p-6 shadow-2xl transition ease-in-out duration-300 text-wp-text border-wp-border overflow-y-auto data-[state=open]:animate-in data-[state=closed]:animate-out',
   {
     variants: {
       side: {
-        top: 'inset-x-0 top-0 border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top duration-300',
-        bottom: 'inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom duration-300',
-        left: 'inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left duration-300 sm:max-w-md',
-        right: 'inset-y-0 right-0 h-full w-3/4 border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right duration-300 sm:max-w-md',
+        top:    'inset-x-0 top-0 max-h-[85dvh] border-b data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top duration-300',
+        bottom: 'inset-x-0 bottom-0 max-h-[85dvh] pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom duration-300',
+        left:   'inset-y-0 left-0 h-full w-[88vw] max-w-sm sm:max-w-md border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left duration-300',
+        right:  'inset-y-0 right-0 h-full w-[88vw] max-w-sm sm:max-w-md border-l data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right duration-300',
       },
     },
     defaultVariants: {
@@ -60,7 +60,7 @@ const SheetContent = React.forwardRef<
       {...props}
     >
       {children}
-      <SheetPrimitive.Close className="absolute right-4 top-4 rounded p-1 text-wp-muted hover:text-wp-text hover:bg-wp-bg transition-colors focus:outline-none focus:ring-2 focus:ring-wp-primary">
+      <SheetPrimitive.Close className="absolute right-3 top-3 inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded text-wp-muted hover:text-wp-text hover:bg-wp-bg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-primary">
         <X size={16} />
         <span className="sr-only">Close</span>
       </SheetPrimitive.Close>
@@ -74,7 +74,7 @@ const SheetHeader = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn('flex flex-col space-y-1 text-left mb-4', className)}
+    className={cn('flex flex-col space-y-1 text-left pr-8 mb-2', className)}
     {...props}
   />
 )
@@ -86,7 +86,7 @@ const SheetFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 mt-6 pt-4 border-t border-wp-border-light',
+      'flex flex-col-reverse sm:flex-row sm:justify-end gap-2 mt-auto pt-4 border-t border-wp-border-light',
       className
     )}
     {...props}

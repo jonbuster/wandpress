@@ -20,7 +20,7 @@ function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center p-8 text-center rounded border border-dashed border-wp-border bg-wp-surface-alt/50',
+        'flex flex-col items-center justify-center p-6 sm:p-8 text-center rounded border border-dashed border-wp-border bg-wp-surface-alt/50',
         className
       )}
       {...props}

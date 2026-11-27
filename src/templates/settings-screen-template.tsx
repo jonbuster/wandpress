@@ -6,7 +6,7 @@ import { CheckboxField } from '../components/ui/checkbox'
 import { RadioGroup, RadioField } from '../components/ui/radio-group'
 import { SwitchField } from '../components/ui/switch'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '../components/ui/tabs'
-import { useToast } from '../components/ui/toast'
+import { useToast } from '../components/ui/toast-context'
 
 export function SettingsScreenTemplate() {
   const { toast } = useToast()
@@ -22,43 +22,44 @@ export function SettingsScreenTemplate() {
         title: 'Settings saved.',
         description: 'All configuration options have been updated.',
       })
-    }, 400)
+    }, 450)
   }
 
   return (
-    <div className="bg-white border border-wp-border rounded shadow-sm overflow-hidden">
-      <div className="p-5 pb-0 border-b border-wp-border-light">
-        <h2 className="text-[20px] font-bold text-wp-text mb-4">Settings</h2>
+    <div className="bg-wp-surface border border-wp-border rounded shadow-sm overflow-hidden">
+      <Tabs defaultValue="general">
+        <div className="px-4 pt-4 sm:px-6 sm:pt-5 pb-0 border-b border-wp-border-light">
+          <h3 className="text-[20px] font-bold text-wp-text mb-4">Settings</h3>
 
-        <Tabs defaultValue="general">
-          <TabsList className="-mb-px">
+          <TabsList className="border-b-0 -mb-px">
             <TabsTrigger value="general">General</TabsTrigger>
             <TabsTrigger value="writing">Writing</TabsTrigger>
             <TabsTrigger value="reading">Reading</TabsTrigger>
             <TabsTrigger value="discussion">Discussion</TabsTrigger>
             <TabsTrigger value="permalinks">Permalinks</TabsTrigger>
           </TabsList>
+        </div>
 
-          <form onSubmit={handleSave}>
+        <form onSubmit={handleSave}>
             {/* General Settings Tab */}
-            <TabsContent value="general" className="p-6 space-y-6">
+            <TabsContent value="general" className="p-4 sm:p-6 space-y-5 sm:space-y-6">
               {/* Site Title */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
-                  Site Title <span className="text-wp-danger">*</span>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-site-title" className="text-[13px] font-semibold text-wp-text">
+                  Site Title <span className="text-wp-danger-text">*</span>
                 </label>
-                <div className="sm:col-span-3 max-w-md">
-                  <Input defaultValue="WandPress Studio" />
+                <div className="sm:col-span-3 w-full sm:max-w-md">
+                  <Input id="wp-site-title" defaultValue="WandPress Studio" required />
                 </div>
               </div>
 
               {/* Tagline */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-tagline" className="text-[13px] font-semibold text-wp-text">
                   Tagline
                 </label>
-                <div className="sm:col-span-3 max-w-md">
-                  <Input defaultValue="Just another WordPress admin interface" />
+                <div className="sm:col-span-3 w-full sm:max-w-md">
+                  <Input id="wp-tagline" defaultValue="Just another WordPress admin interface" />
                   <p className="text-[12px] text-wp-muted mt-1">
                     In a few words, explain what this site is about.
                   </p>
@@ -66,32 +67,32 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* WordPress Address */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-url" className="text-[13px] font-semibold text-wp-text">
                   WordPress Address (URL)
                 </label>
-                <div className="sm:col-span-3 max-w-md">
-                  <Input defaultValue="https://wandpress.local" />
+                <div className="sm:col-span-3 w-full sm:max-w-md">
+                  <Input id="wp-url" type="url" defaultValue="https://wandpress.local" />
                 </div>
               </div>
 
               {/* Site Address */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-site-url" className="text-[13px] font-semibold text-wp-text">
                   Site Address (URL)
                 </label>
-                <div className="sm:col-span-3 max-w-md">
-                  <Input defaultValue="https://wandpress.local" />
+                <div className="sm:col-span-3 w-full sm:max-w-md">
+                  <Input id="wp-site-url" type="url" defaultValue="https://wandpress.local" />
                 </div>
               </div>
 
               {/* Admin Email */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-admin-email" className="text-[13px] font-semibold text-wp-text">
                   Administration Email
                 </label>
-                <div className="sm:col-span-3 max-w-md">
-                  <Input type="email" defaultValue="admin@wandpress.local" />
+                <div className="sm:col-span-3 w-full sm:max-w-md">
+                  <Input id="wp-admin-email" type="email" defaultValue="admin@wandpress.local" />
                   <p className="text-[12px] text-wp-muted mt-1">
                     This address is used for admin purposes, such as new user notifications.
                   </p>
@@ -99,10 +100,10 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* Membership */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <span className="text-[13px] font-semibold text-wp-text">
                   Membership
-                </label>
+                </span>
                 <div className="sm:col-span-3">
                   <CheckboxField
                     id="set-membership"
@@ -113,13 +114,13 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* New User Default Role */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-default-role" className="text-[13px] font-semibold text-wp-text">
                   New User Default Role
                 </label>
-                <div className="sm:col-span-3 max-w-xs">
+                <div className="sm:col-span-3 w-full sm:max-w-xs">
                   <Select defaultValue="subscriber">
-                    <SelectTrigger>
+                    <SelectTrigger id="wp-default-role">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -134,13 +135,13 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* Site Language */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-site-lang" className="text-[13px] font-semibold text-wp-text">
                   Site Language
                 </label>
-                <div className="sm:col-span-3 max-w-xs">
+                <div className="sm:col-span-3 w-full sm:max-w-xs">
                   <Select defaultValue="en_US">
-                    <SelectTrigger>
+                    <SelectTrigger id="wp-site-lang">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -155,13 +156,13 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* Timezone */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-timezone" className="text-[13px] font-semibold text-wp-text">
                   Timezone
                 </label>
-                <div className="sm:col-span-3 max-w-xs">
+                <div className="sm:col-span-3 w-full sm:max-w-xs">
                   <Select defaultValue="utc8">
-                    <SelectTrigger>
+                    <SelectTrigger id="wp-timezone">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -179,12 +180,12 @@ export function SettingsScreenTemplate() {
               </div>
 
               {/* Date Format */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
-                <label className="text-[13px] font-semibold text-wp-text pt-0.5">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-start">
+                <span className="text-[13px] font-semibold text-wp-text pt-0.5">
                   Date Format
-                </label>
+                </span>
                 <div className="sm:col-span-3">
-                  <RadioGroup defaultValue="df1" className="space-y-2">
+                  <RadioGroup defaultValue="df1" aria-label="Date Format" className="space-y-2">
                     <RadioField id="df1" value="df1" label="September 9, 2026 (F j, Y)" />
                     <RadioField id="df2" value="df2" label="2026-09-09 (Y-m-d)" />
                     <RadioField id="df3" value="df3" label="09/09/2026 (m/d/Y)" />
@@ -195,14 +196,14 @@ export function SettingsScreenTemplate() {
             </TabsContent>
 
             {/* Writing Tab */}
-            <TabsContent value="writing" className="p-6 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+            <TabsContent value="writing" className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-default-cat" className="text-[13px] font-semibold text-wp-text">
                   Default Post Category
                 </label>
-                <div className="sm:col-span-3 max-w-xs">
+                <div className="sm:col-span-3 w-full sm:max-w-xs">
                   <Select defaultValue="uncategorized">
-                    <SelectTrigger>
+                    <SelectTrigger id="wp-default-cat">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -214,13 +215,13 @@ export function SettingsScreenTemplate() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-default-format" className="text-[13px] font-semibold text-wp-text">
                   Default Post Format
                 </label>
-                <div className="sm:col-span-3 max-w-xs">
+                <div className="sm:col-span-3 w-full sm:max-w-xs">
                   <Select defaultValue="standard">
-                    <SelectTrigger>
+                    <SelectTrigger id="wp-default-format">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -235,35 +236,35 @@ export function SettingsScreenTemplate() {
             </TabsContent>
 
             {/* Reading Tab */}
-            <TabsContent value="reading" className="p-6 space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
-                <label className="text-[13px] font-semibold text-wp-text pt-0.5">
+            <TabsContent value="reading" className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-start">
+                <span className="text-[13px] font-semibold text-wp-text pt-0.5">
                   Your homepage displays
-                </label>
+                </span>
                 <div className="sm:col-span-3">
-                  <RadioGroup defaultValue="latest" className="space-y-2">
+                  <RadioGroup defaultValue="latest" aria-label="Your homepage displays" className="space-y-2">
                     <RadioField id="hp-latest" value="latest" label="Your latest posts" />
                     <RadioField id="hp-static" value="static" label="A static page (select below)" />
                   </RadioGroup>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 items-baseline">
-                <label className="text-[13px] font-semibold text-wp-text">
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-1.5 sm:gap-2 items-baseline">
+                <label htmlFor="wp-posts-per-page" className="text-[13px] font-semibold text-wp-text">
                   Blog pages show at most
                 </label>
                 <div className="sm:col-span-3 flex items-center gap-2 max-w-xs">
-                  <Input type="number" defaultValue="10" className="w-20" inputSize="sm" />
+                  <Input id="wp-posts-per-page" type="number" min={1} max={100} defaultValue="10" className="w-20" inputSize="sm" />
                   <span className="text-[13px] text-wp-muted">posts</span>
                 </div>
               </div>
             </TabsContent>
 
             {/* Discussion Tab */}
-            <TabsContent value="discussion" className="p-6 space-y-5">
-              <h3 className="text-[14px] font-bold text-wp-text pb-2 border-b border-wp-border-light">
+            <TabsContent value="discussion" className="p-4 sm:p-6 space-y-5">
+              <h4 className="text-[14px] font-bold text-wp-text pb-2 border-b border-wp-border-light">
                 Default post settings
-              </h3>
+              </h4>
               <div className="space-y-4 max-w-xl">
                 <SwitchField
                   id="sw-notify"
@@ -283,9 +284,9 @@ export function SettingsScreenTemplate() {
                 />
               </div>
 
-              <h3 className="text-[14px] font-bold text-wp-text pb-2 pt-4 border-b border-wp-border-light">
+              <h4 className="text-[14px] font-bold text-wp-text pb-2 pt-4 border-b border-wp-border-light">
                 Other comment settings
-              </h3>
+              </h4>
               <div className="space-y-4 max-w-xl">
                 <SwitchField
                   id="sw-req-name"
@@ -305,11 +306,11 @@ export function SettingsScreenTemplate() {
             </TabsContent>
 
             {/* Permalinks Tab */}
-            <TabsContent value="permalinks" className="p-6 space-y-6">
-              <h3 className="text-[14px] font-bold text-wp-text pb-2 border-b border-wp-border-light">
+            <TabsContent value="permalinks" className="p-4 sm:p-6 space-y-5 sm:space-y-6">
+              <h4 className="text-[14px] font-bold text-wp-text pb-2 border-b border-wp-border-light">
                 Common Settings
-              </h3>
-              <RadioGroup defaultValue="postname" className="space-y-3">
+              </h4>
+              <RadioGroup defaultValue="postname" aria-label="Permalink structure" className="space-y-3">
                 <RadioField
                   id="pm-plain"
                   value="plain"
@@ -338,17 +339,16 @@ export function SettingsScreenTemplate() {
             </TabsContent>
 
             {/* Save Changes Footer Bar */}
-            <div className="px-6 py-4 bg-wp-surface-alt border-t border-wp-border-light flex items-center justify-between">
-              <Button type="submit" variant="primary" disabled={isSaving}>
+            <div className="px-4 sm:px-6 py-3.5 bg-wp-surface-alt border-t border-wp-border-light flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <Button type="submit" variant="primary" loading={isSaving} className="w-full sm:w-auto">
                 {isSaving ? 'Saving…' : 'Save Changes'}
               </Button>
               <span className="text-[12px] text-wp-muted">
                 All settings are stored in the active options database.
               </span>
             </div>
-          </form>
-        </Tabs>
-      </div>
+        </form>
+      </Tabs>
     </div>
   )
 }
