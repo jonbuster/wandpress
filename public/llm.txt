@@ -347,13 +347,36 @@ function MyComponent() {
 ### 11. Full Admin Page Templates
 Pre-built, production-ready full administration screens ready to drop into your app:
 ```tsx
-import { PostsTableTemplate, SettingsScreenTemplate } from 'wandpress'
+import { PostsTableTemplate, KanbanBoardTemplate, SettingsScreenTemplate } from 'wandpress'
 
 // Interactive Posts management view with filters, search, bulk actions, quick edit, and mobile disclosure
 <PostsTableTemplate />
 
+// WordPress-aligned Editorial Kanban board with drag-and-drop, WIP limits, Screen Options, and Sheet inspector
+<KanbanBoardTemplate />
+
 // Complete tabbed Settings view with toggles, form fields, and feedback toasts
 <SettingsScreenTemplate />
+```
+
+### 12. Kanban Board Primitives
+Composable meta-box Kanban primitives (`KanbanBoard`, `KanbanColumn`, `KanbanColumnHeader`, `KanbanColumnContent`, `KanbanColumnFooter`, `KanbanCard`, `KanbanCardHeader`, `KanbanCardTitle`, `KanbanCardMeta`, `KanbanCardFooter`, `KanbanDropPlaceholder`, `KanbanEmptyColumn`, `KanbanColumnSkeleton`):
+```tsx
+import {
+  KanbanBoard, KanbanColumn, KanbanColumnHeader,
+  KanbanColumnContent, KanbanCard, KanbanCardTitle
+} from 'wandpress'
+
+<KanbanBoard density="comfortable">
+  <KanbanColumn accent="info">
+    <KanbanColumnHeader title="Drafting" count={1} wipLimit={4} accent="info" />
+    <KanbanColumnContent>
+      <KanbanCard tone="high">
+        <KanbanCardTitle>Runtime CSS theme guide</KanbanCardTitle>
+      </KanbanCard>
+    </KanbanColumnContent>
+  </KanbanColumn>
+</KanbanBoard>
 ```
 
 ---

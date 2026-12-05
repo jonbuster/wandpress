@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   Activity, Bell, Check, CheckSquare, ChevronDown, ChevronRight,
   Command as CommandIcon, Copy, Download, ExternalLink, FileText, Filter,
-  FolderOpen, Globe, HelpCircle, Layers, LayoutDashboard, MessageSquare,
+  FolderOpen, Globe, HelpCircle, Kanban, Layers, LayoutDashboard, MessageSquare,
   MoreHorizontal, Newspaper, Palette, PanelRight, Pen, Search, Settings,
   Shield, SlidersHorizontal, Sparkles, Star, Type, UploadCloud, Users, Zap,
 } from 'lucide-react'
@@ -27,6 +27,7 @@ import {
   COMPONENT_NAV_ITEMS, TEMPLATE_NAV_ITEMS, TOPBAR_LINKS,
   WP_THEMES, type NavItemIconKey, type WpThemeId,
 } from './docs/nav-config'
+import { KanbanBoardTemplate } from './templates/kanban-board-template'
 import { PostsTableTemplate } from './templates/posts-table-template'
 import { SettingsScreenTemplate } from './templates/settings-screen-template'
 
@@ -34,6 +35,7 @@ function renderNavIcon(key: NavItemIconKey) {
   const icons: Record<NavItemIconKey, React.ReactNode> = {
     templates: <LayoutDashboard size={16} />,
     posts: <FileText size={16} />,
+    kanban: <Kanban size={16} />,
     settings: <Settings size={16} />,
     components: <Zap size={16} />,
     card: <FileText size={16} />,
@@ -401,6 +403,16 @@ export default function App() {
                 <PostsTableTemplate />
               </section>
 
+              <section aria-labelledby="template-kanban" className="pt-6 border-t border-wp-border-light">
+                <h2 id="template-kanban" className="text-[20px] font-bold text-wp-text mb-1.5 scroll-mt-14">
+                  Editorial Kanban Board
+                </h2>
+                <p className="text-[13px] text-wp-muted mb-4 max-w-[68ch]">
+                  WordPress-aligned meta-box Kanban workflow with drag-and-drop &amp; keyboard move menus, WIP limits, collapsible columns, inline quick-add, Screen Options popover, and a Gutenberg-style right inspector drawer.
+                </p>
+                <KanbanBoardTemplate />
+              </section>
+
               <section aria-labelledby="template-settings" className="pt-6 border-t border-wp-border-light">
                 <h2 id="template-settings" className="text-[20px] font-bold text-wp-text mb-1.5 scroll-mt-14">
                   Settings Screen
@@ -469,6 +481,11 @@ export default function App() {
               <FileText className="mr-2 h-4 w-4" />
               <span>Posts Table Template</span>
               <CommandShortcut>⌘P</CommandShortcut>
+            </CommandItem>
+            <CommandItem onSelect={() => navigateToSection('template-kanban')}>
+              <Kanban className="mr-2 h-4 w-4" />
+              <span>Kanban Board Template</span>
+              <CommandShortcut>⌘B</CommandShortcut>
             </CommandItem>
             <CommandItem onSelect={() => navigateToSection('template-settings')}>
               <Settings className="mr-2 h-4 w-4" />

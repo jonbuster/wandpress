@@ -18,6 +18,10 @@ import {
 } from '../components/ui/dropdown-menu'
 import { EmptyState } from '../components/ui/empty-state'
 import { Input } from '../components/ui/input'
+import {
+  KanbanBoard, KanbanCard, KanbanCardFooter, KanbanCardHeader, KanbanCardMeta,
+  KanbanCardTitle, KanbanColumn, KanbanColumnContent, KanbanColumnHeader, KanbanColumnSkeleton,
+} from '../components/ui/kanban'
 import { MediaUploader } from '../components/ui/media-uploader'
 import { Pagination } from '../components/ui/pagination'
 import { Popover, PopoverContent, PopoverTrigger } from '../components/ui/popover'
@@ -83,6 +87,81 @@ function PaginationDemo() {
       <CardContent className="py-5 space-y-4">
         <Pagination currentPage={page} totalPages={24} onPageChange={setPage} />
         <Pagination currentPage={3} totalPages={5} onPageChange={() => {}} />
+      </CardContent>
+    </Card>
+  )
+}
+
+function KanbanPrimitivesDemo() {
+  const [loading, setLoading] = useState(false)
+  return (
+    <Card className="mb-6">
+      <CardHeader>
+        <CardTitle>Composable Kanban Primitives</CardTitle>
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => setLoading((v) => !v)}
+        >
+          {loading ? 'Show Live Cards' : 'Preview Skeleton'}
+        </Button>
+      </CardHeader>
+      <CardContent className="bg-wp-bg/60">
+        {loading ? (
+          <KanbanBoard>
+            <KanbanColumnSkeleton accent="info" cards={2} />
+            <KanbanColumnSkeleton accent="warning" cards={2} />
+          </KanbanBoard>
+        ) : (
+          <KanbanBoard>
+            <KanbanColumn accent="info" className="min-w-[220px]">
+              <KanbanColumnHeader title="Drafting" count={2} wipLimit={4} accent="info" />
+              <KanbanColumnContent>
+                <KanbanCard>
+                  <KanbanCardHeader>
+                    <span className="font-mono text-[11px]">WP-101</span>
+                  </KanbanCardHeader>
+                  <KanbanCardTitle>Runtime CSS theme guide</KanbanCardTitle>
+                  <KanbanCardMeta>
+                    <Badge variant="default" className="px-1.5 py-0 text-[11px] font-normal">
+                      Design
+                    </Badge>
+                  </KanbanCardMeta>
+                  <KanbanCardFooter>
+                    <span>Sep 14</span>
+                    <span>KR</span>
+                  </KanbanCardFooter>
+                </KanbanCard>
+                <KanbanCard tone="high">
+                  <KanbanCardHeader>
+                    <span className="font-mono text-[11px]">WP-103</span>
+                    <span className="text-[11px] font-semibold text-wp-warning-text">High</span>
+                  </KanbanCardHeader>
+                  <KanbanCardTitle>WordPress 7.1 admin UI parity notes</KanbanCardTitle>
+                </KanbanCard>
+              </KanbanColumnContent>
+            </KanbanColumn>
+
+            <KanbanColumn accent="warning" className="min-w-[220px]">
+              <KanbanColumnHeader title="In Review" count={3} wipLimit={3} accent="warning" />
+              <KanbanColumnContent>
+                <KanbanCard tone="urgent">
+                  <KanbanCardHeader>
+                    <span className="font-mono text-[11px]">WP-102</span>
+                    <span className="text-[11px] font-semibold text-wp-danger-text">Urgent</span>
+                  </KanbanCardHeader>
+                  <KanbanCardTitle>Keyboard parity for responsive tables</KanbanCardTitle>
+                  <KanbanCardMeta>
+                    <Badge variant="default" className="px-1.5 py-0 text-[11px] font-normal">
+                      Accessibility
+                    </Badge>
+                  </KanbanCardMeta>
+                </KanbanCard>
+              </KanbanColumnContent>
+            </KanbanColumn>
+          </KanbanBoard>
+        )}
       </CardContent>
     </Card>
   )
@@ -1047,6 +1126,40 @@ import { FolderOpen, Plus } from 'lucide-react'
   accept="image/*,video/*,.pdf"
   onFilesSelected={(files) => console.log('Selected files:', files)}
 />`}
+      />
+
+      <Divider />
+
+      {/* ---- Kanban ---- */}
+      <SectionHeading id="kanban">Kanban Board</SectionHeading>
+      <p className="text-[13px] text-wp-muted mb-4">
+        Meta-box-inspired Kanban primitives (<code className="bg-wp-surface-alt px-1 rounded text-wp-text">KanbanBoard</code>, <code className="bg-wp-surface-alt px-1 rounded text-wp-text">KanbanColumn</code>, <code className="bg-wp-surface-alt px-1 rounded text-wp-text">KanbanCard</code>, <code className="bg-wp-surface-alt px-1 rounded text-wp-text">KanbanDropPlaceholder</code>, <code className="bg-wp-surface-alt px-1 rounded text-wp-text">KanbanColumnSkeleton</code>) wired to WandPress runtime theme tokens with WIP limit states and compact density support. See the full interactive <a href="#template-kanban" className="text-wp-link hover:underline">Editorial Kanban Board template</a> above.
+      </p>
+      <KanbanPrimitivesDemo />
+      <CodeBlock
+        code={`import {
+  KanbanBoard, KanbanColumn, KanbanColumnHeader,
+  KanbanColumnContent, KanbanCard, KanbanCardHeader,
+  KanbanCardTitle, KanbanCardFooter
+} from 'wandpress'
+
+<KanbanBoard density="comfortable">
+  <KanbanColumn accent="info">
+    <KanbanColumnHeader title="Drafting" count={2} wipLimit={4} accent="info" />
+    <KanbanColumnContent>
+      <KanbanCard tone="high">
+        <KanbanCardHeader>
+          <span className="font-mono text-[11px]">WP-101</span>
+        </KanbanCardHeader>
+        <KanbanCardTitle>Runtime CSS theme guide</KanbanCardTitle>
+        <KanbanCardFooter>
+          <span>Sep 14</span>
+          <span>KR</span>
+        </KanbanCardFooter>
+      </KanbanCard>
+    </KanbanColumnContent>
+  </KanbanColumn>
+</KanbanBoard>`}
       />
 
       <Divider />

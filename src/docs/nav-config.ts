@@ -49,6 +49,7 @@ export const WP_THEMES: WpThemePreset[] = [
 export const TOPBAR_LINKS = [
   { label: 'Overview', href: '#dashboard' },
   { label: 'Posts Template', href: '#template-posts' },
+  { label: 'Kanban Template', href: '#template-kanban' },
   { label: 'Settings Template', href: '#template-settings' },
   { label: 'Components', href: '#components' },
   { label: 'Theming', href: '#theming' },
@@ -59,6 +60,7 @@ export const TOPBAR_LINKS = [
 export type NavItemIconKey =
   | 'templates'
   | 'posts'
+  | 'kanban'
   | 'settings'
   | 'components'
   | 'card'
@@ -103,6 +105,7 @@ export interface SidebarNavEntry {
 export const TEMPLATE_NAV_ITEMS: SidebarNavEntry[] = [
   { id: 'templates', label: 'Templates', icon: 'templates' },
   { id: 'template-posts', label: 'Posts Table', icon: 'posts' },
+  { id: 'template-kanban', label: 'Kanban Board', icon: 'kanban' },
   { id: 'template-settings', label: 'Settings Screen', icon: 'settings' },
   { id: 'components', label: 'Components', icon: 'components' },
 ]
@@ -134,6 +137,7 @@ export const COMPONENT_NAV_ITEMS: SidebarNavEntry[] = [
   { id: 'command', label: 'Command (⌘K)', icon: 'command' },
   { id: 'form', label: 'Form', icon: 'form' },
   { id: 'table', label: 'Table', icon: 'table' },
+  { id: 'kanban', label: 'Kanban', icon: 'kanban', badge: 'New' },
   { id: 'nav', label: 'Nav', icon: 'nav' },
   { id: 'typography', label: 'Typography', icon: 'typography' },
   { id: 'theming', label: 'Theming', icon: 'theming' },

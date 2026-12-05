@@ -32,7 +32,7 @@ import 'wandpress/wandpress.css'
 - 🎨 **Faithful WP Aesthetic**: Exact WordPress admin palette (`#2271b1` primary, `#f0f0f1` surface, `#1d2327` dark).
 - ♿ **Accessible by Default**: Powered by Radix UI primitives with complete keyboard navigation, ARIA attributes, and focus management.
 - 🧩 **29+ Ready Components**: Buttons, Cards, Dialogs, Dropdowns, Sheets/Drawers, Tabs, Toasts, Switches, Accordions, Media Uploaders, and a ⌘K Command Palette.
-- 📄 **Full Page Admin Templates**: Interactive Posts Table with bulk actions and inline quick-edit, plus a full Settings Screen with tabbed forms.
+- 📄 **Full Page Admin Templates**: Interactive Posts Table with bulk actions and inline quick-edit, an Editorial Kanban Board with drag-and-drop and inspector drawer, plus a full Settings Screen with tabbed forms.
 - ⚡ **Zero Hassle**: Built with Vite and Tailwind CSS. Clean, tree-shakeable, and easily customizable.
 
 ---
@@ -73,6 +73,7 @@ All components are located in [`src/components/ui/`](src/components/ui/):
 - **Dropdown Menu** (`dropdown-menu.tsx`)
 - **Empty State** (`empty-state.tsx`)
 - **Inputs & Textarea** (`input.tsx`, `textarea.tsx`)
+- **Kanban Board** (`kanban.tsx`)
 - **Media Uploader / Dropzone** (`media-uploader.tsx`)
 - **Navigation (Topbar & Sidebar)** (`topbar.tsx`, `sidebar.tsx`)
 - **Pagination** (`pagination.tsx`)

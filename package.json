@@ -1,6 +1,6 @@
 {
   "name": "wandpress",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "WordPress admin-inspired React component library and design system",
   "author": "Kanin Rice",
   "license": "MIT",

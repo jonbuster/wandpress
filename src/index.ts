@@ -17,6 +17,7 @@ export * from './components/ui/dialog'
 export * from './components/ui/dropdown-menu'
 export * from './components/ui/empty-state'
 export * from './components/ui/input'
+export * from './components/ui/kanban'
 export * from './components/ui/media-uploader'
 export * from './components/ui/pagination'
 export * from './components/ui/popover'
@@ -38,6 +39,7 @@ export * from './components/ui/topbar'
 export * from './components/ui/welcome-banner'
 
 // Full Page Admin Templates
+export * from './templates/kanban-board-template'
 export * from './templates/posts-table-template'
 export * from './templates/settings-screen-template'
 
